@@ -24,6 +24,7 @@ import { getDriverProfile } from '../../services/driverService';
 import { logout } from '../../store/slices/authSlice';
 import { getApiError } from '../../utils/api/error';
 import { formatDate } from '../../utils/format/date';
+import { version } from '../../app/config';
 import { colors, spacing } from '../../theme';
 
 export default function ProfileScreen({ navigation }) {
@@ -210,6 +211,21 @@ export default function ProfileScreen({ navigation }) {
           icon="lock-closed-outline"
           label="Change password"
           onPress={() => navigation.navigate('ChangePassword')}
+          isLast
+          compact
+        />
+      </Section>
+
+      <Section
+        title="About"
+        subtitle="Application information"
+        style={styles.section}
+        compactHeading
+      >
+        <ProfileDetailRow
+          icon="information-circle-outline"
+          label="App version"
+          value={version}
           isLast
           compact
         />

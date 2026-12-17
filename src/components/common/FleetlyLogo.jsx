@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
 import { colors, spacing, shadows } from '../../theme';
@@ -7,8 +8,16 @@ const fleetlyLogo = require('../../../android/app/src/main/res/playstore-icon.pn
 export default function FleetlyLogo({ showTagline = false }) {
   return (
     <View style={styles.container}>
-      <Image source={fleetlyLogo} style={styles.logo} resizeMode="cover" />
+      <View style={styles.logoContainer}>
+        <Image
+          source={fleetlyLogo}
+          style={styles.logo}
+          resizeMode="cover"
+        />
+      </View>
+
       <Text style={styles.title}>Fleetly</Text>
+
       {showTagline ? (
         <Text style={styles.tagline}>Moving Efficiency Forward</Text>
       ) : null}
@@ -21,12 +30,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: spacing.xxxl,
   },
-  logo: {
+  logoContainer: {
     width: 72,
     height: 72,
     borderRadius: 16,
     marginBottom: spacing.lg,
+    backgroundColor: '#FFFFFF',
+    overflow: 'hidden',
     ...shadows.sm,
+  },
+  logo: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 16,
   },
   title: {
     fontSize: 32,

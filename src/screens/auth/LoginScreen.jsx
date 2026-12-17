@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
-import { Text, StyleSheet, TouchableOpacity, Alert, View } from 'react-native';
+import {
+  Alert,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { useDispatch } from 'react-redux';
 import {
   AlertBanner,

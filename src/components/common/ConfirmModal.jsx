@@ -17,6 +17,7 @@ export default function ConfirmModal({
   cancelLabel = 'Cancel',
   variant = 'primary',
   loading = false,
+  dismissible = true,
   onConfirm,
   onCancel,
 }) {
@@ -25,21 +26,26 @@ export default function ConfirmModal({
       transparent
       visible={visible}
       animationType="fade"
-      onRequestClose={onCancel}
+      onRequestClose={dismissible ? onCancel : undefined}
     >
-      <Pressable style={styles.overlay} onPress={loading ? undefined : onCancel}>
+      <Pressable
+        style={styles.overlay}
+        onPress={dismissible && !loading ? onCancel : undefined}
+      >
         <Pressable style={styles.dialog} onPress={(event) => event.stopPropagation()}>
           <Text style={styles.title}>{title}</Text>
           {message ? <Text style={styles.message}>{message}</Text> : null}
 
           <View style={styles.actions}>
-            <Button
-              title={cancelLabel}
-              variant="secondary"
-              onPress={onCancel}
-              disabled={loading}
-              style={styles.actionButton}
-            />
+            {dismissible ? (
+              <Button
+                title={cancelLabel}
+                variant="secondary"
+                onPress={onCancel}
+                disabled={loading}
+                style={styles.actionButton}
+              />
+            ) : null}
             <Button
               title={confirmLabel}
               variant={variant === 'danger' ? 'danger' : 'primary'}
