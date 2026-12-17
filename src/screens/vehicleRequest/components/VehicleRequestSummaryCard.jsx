@@ -84,6 +84,9 @@ export default function VehicleRequestSummaryCard({ request }) {
       <View style={styles.vehiclePanel}>
         <Text style={styles.panelLabel}>Requested vehicle</Text>
         <Text style={styles.vehicleName}>{request.vehicleName}</Text>
+        <Text style={styles.registrationNumber}>
+          {request.registrationNumber || 'Not provided'}
+        </Text>
       </View>
 
       {submittedLabel ? (
@@ -163,6 +166,13 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     fontWeight: '800',
     color: colors.slate[900],
+  },
+  registrationNumber: {
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: '600',
+    color: colors.slate[700],
+    marginTop: 2,
   },
   submittedRow: {
     flexDirection: 'row',

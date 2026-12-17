@@ -67,3 +67,14 @@ export function formatInspectionScore(score) {
 
   return `${Number(score).toFixed(1)}%`;
 }
+
+export function getInspectionRegistrationNumber(inspection) {
+  return (
+    inspection?.vehicle?.registrationPlate ??
+    inspection?.vehicle?.registrationNumber ??
+    inspection?.vehicle?.plateNumber ??
+    inspection?.vehicleRegistrationNumber ??
+    inspection?.registrationNumber ??
+    ''
+  );
+}

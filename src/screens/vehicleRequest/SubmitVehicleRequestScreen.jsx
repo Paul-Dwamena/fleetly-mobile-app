@@ -14,10 +14,12 @@ import VehicleRequestIntroCard from './components/VehicleRequestIntroCard';
 import VehicleSelector from './components/VehicleSelector';
 import {
   getUnassignedVehicles,
+  getMyVehicleRequests,
   submitVehicleRequest,
 } from '../../services/vehicleRequestService';
 import { getApiError } from '../../utils/api/error';
 import { spacing } from '../../theme';
+import { isPendingVehicleRequest } from './utils/vehicleRequestStatus';
 
 export default function SubmitVehicleRequestScreen({ navigation }) {
   const { confirm, confirmModalProps } = useConfirmModal();
@@ -26,6 +28,7 @@ export default function SubmitVehicleRequestScreen({ navigation }) {
   const [reason, setReason] = useState('');
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [hasPendingRequest, setHasPendingRequest] = useState(false);
   const [error, setError] = useState('');
   const scrollRef = useRef(null);
 
@@ -47,9 +50,18 @@ export default function SubmitVehicleRequestScreen({ navigation }) {
       try {
         setError('');
         setLoading(true);
-        const data = await getUnassignedVehicles();
-        const list = Array.isArray(data) ? data : data?.content ?? [];
+        const [vehicleData, requestData] = await Promise.all([
+          getUnassignedVehicles(),
+          getMyVehicleRequests(),
+        ]);
+        const list = Array.isArray(vehicleData)
+          ? vehicleData
+          : vehicleData?.content ?? [];
+        const requests = Array.isArray(requestData)
+          ? requestData
+          : requestData?.content ?? [];
         setVehicles(list);
+        setHasPendingRequest(requests.some(isPendingVehicleRequest));
 
         if (list.length > 0) {
           setVehicleId(list[0].id);
@@ -65,6 +77,13 @@ export default function SubmitVehicleRequestScreen({ navigation }) {
   }, []);
 
   const submitRequest = async () => {
+    if (hasPendingRequest) {
+      showError(
+        'You already have a pending vehicle request. Wait for your fleet manager to review it before submitting another.',
+      );
+      return;
+    }
+
     setError('');
     setSubmitting(true);
 
@@ -90,6 +109,13 @@ export default function SubmitVehicleRequestScreen({ navigation }) {
   };
 
   const handleSubmitPress = () => {
+    if (hasPendingRequest) {
+      showError(
+        'You already have a pending vehicle request. Wait for your fleet manager to review it before submitting another.',
+      );
+      return;
+    }
+
     if (!vehicleId) {
       showError('Please select a vehicle.');
       return;
@@ -152,12 +178,15 @@ export default function SubmitVehicleRequestScreen({ navigation }) {
       </Section>
 
       <AlertBanner message={error} />
+      {hasPendingRequest ? (
+        <AlertBanner message="You already have a pending vehicle request. Wait for your fleet manager to review it before submitting another." />
+      ) : null}
 
       <ScreenActionButton
         title="Submit request"
         onPress={handleSubmitPress}
         loading={submitting}
-        disabled={vehicles.length === 0}
+        disabled={vehicles.length === 0 || hasPendingRequest}
         compact
       />
 

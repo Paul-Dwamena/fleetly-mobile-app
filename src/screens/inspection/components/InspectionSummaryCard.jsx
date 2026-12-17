@@ -7,6 +7,7 @@ import {
   formatInspectionScore,
   getInspectionCounts,
   getInspectionOutcomeBadge,
+  getInspectionRegistrationNumber,
 } from '../utils/inspectionStatus';
 
 export default function InspectionSummaryCard({ inspection }) {
@@ -14,6 +15,7 @@ export default function InspectionSummaryCard({ inspection }) {
   const hasFailures = failedCount > 0;
   const outcome = getInspectionOutcomeBadge(inspection);
   const scoreLabel = formatInspectionScore(inspection.score);
+  const registrationNumber = getInspectionRegistrationNumber(inspection);
 
   return (
     <Card comfortable style={styles.card}>
@@ -28,6 +30,9 @@ export default function InspectionSummaryCard({ inspection }) {
       <View style={styles.platePanel}>
         <Text style={styles.panelLabel}>Vehicle</Text>
         <Text style={styles.plateNumber}>{inspection.vehicleName}</Text>
+        <Text style={styles.registrationNumber}>
+          {registrationNumber || 'Not provided'}
+        </Text>
       </View>
 
       <View style={styles.completedRow}>
@@ -115,6 +120,13 @@ const styles = StyleSheet.create({
     lineHeight: 21,
     fontWeight: '800',
     color: colors.slate[900],
+  },
+  registrationNumber: {
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: '600',
+    color: colors.slate[700],
+    marginTop: 2,
   },
   completedRow: {
     flexDirection: 'row',

@@ -16,6 +16,11 @@ export function getStatusBadge(status) {
   return { label: 'Pending', status: 'pending' };
 }
 
+export function isPendingVehicleRequest(request) {
+  const normalized = request?.status?.toUpperCase();
+  return normalized === 'PENDING' || normalized === 'IN_REVIEW';
+}
+
 export function formatVehicleLabel(vehicle) {
   if (!vehicle) {
     return '—';

@@ -18,6 +18,13 @@ function LabeledPill({ label, badgeLabel, status }) {
 
 export default function VehicleRequestListItem({ request, onPress, isLast = false }) {
   const statusBadge = getStatusBadge(request.status);
+  const registrationNumber =
+    request.vehicle?.registrationNumber ??
+    request.vehicle?.plateNumber ??
+    request.vehicle?.plate ??
+    request.registrationNumber ??
+    request.vehicleRegistrationNumber ??
+    request.plateNumber;
 
   return (
     <TouchableOpacity
@@ -30,7 +37,10 @@ export default function VehicleRequestListItem({ request, onPress, isLast = fals
           {request.reason}
         </Text>
         <Text style={[styles.meta, localStyles.meta]} numberOfLines={1}>
-          {request.vehicleName} · {formatDateTime(request.createdAt)}
+          {request.vehicleName} - {registrationNumber}
+        </Text>
+        <Text style={[styles.meta, localStyles.registration]} numberOfLines={1}>
+         {formatDateTime(request.createdAt)}
         </Text>
         <View style={[styles.badgeRow, localStyles.metricsRow]}>
           <LabeledPill
@@ -53,6 +63,9 @@ const localStyles = StyleSheet.create({
   meta: {
     fontSize: 13,
     lineHeight: 18,
+  },
+  registration: {
+    marginTop: 1,
   },
   metricsRow: {
     alignItems: 'center',

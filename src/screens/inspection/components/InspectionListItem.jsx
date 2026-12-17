@@ -7,6 +7,7 @@ import { colors, spacing } from '../../../theme';
 import { formatDateTime } from '../../../utils/format/date';
 import {
   formatInspectionScore,
+  getInspectionRegistrationNumber,
   getInspectionStatusBadge,
 } from '../utils/inspectionStatus';
 
@@ -22,6 +23,7 @@ function LabeledPill({ label, badgeLabel, status }) {
 export default function InspectionListItem({ inspection, onPress, isLast = false }) {
   const scoreLabel = formatInspectionScore(inspection.score);
   const statusBadge = getInspectionStatusBadge(inspection.status);
+  const registrationNumber = getInspectionRegistrationNumber(inspection);
   const issueCount = inspection.issueCount ?? 0;
 
   return (
@@ -35,7 +37,10 @@ export default function InspectionListItem({ inspection, onPress, isLast = false
           {inspection.templateName}
         </Text>
         <Text style={[styles.meta, localStyles.meta]} numberOfLines={1}>
-          {inspection.vehicleName} · {formatDateTime(inspection.inspectionDate)}
+          {inspection.vehicleName} - {registrationNumber || 'Not provided'}
+        </Text>
+        <Text style={[styles.meta, localStyles.registration]} numberOfLines={1}>
+        {formatDateTime(inspection.inspectionDate)}
         </Text>
 
         <View style={[styles.badgeRow, localStyles.metricsRow]}>
@@ -74,6 +79,9 @@ const localStyles = StyleSheet.create({
   meta: {
     fontSize: 13,
     lineHeight: 18,
+  },
+  registration: {
+    marginTop: 1,
   },
   labeledPill: {
     flexDirection: 'row',

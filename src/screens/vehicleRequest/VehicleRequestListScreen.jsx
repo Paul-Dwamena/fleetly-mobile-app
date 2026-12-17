@@ -21,12 +21,14 @@ import VehicleRequestListItem from './components/VehicleRequestListItem';
 import { getMyVehicleRequests } from '../../services/vehicleRequestService';
 import { getApiError } from '../../utils/api/error';
 import { colors, spacing } from '../../theme';
+import { isPendingVehicleRequest } from './utils/vehicleRequestStatus';
 
 export default function VehicleRequestListScreen({ navigation }) {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
+  const hasPendingRequest = requests.some(isPendingVehicleRequest);
 
   const loadRequests = async (isRefresh = false) => {
     try {
@@ -87,7 +89,11 @@ export default function VehicleRequestListScreen({ navigation }) {
         title="New vehicle request"
         onPress={() => navigation.navigate('SubmitVehicleRequest')}
         compact
+        disabled={hasPendingRequest}
       />
+      {hasPendingRequest ? (
+        <AlertBanner message="You already have a pending vehicle request. Wait for your fleet manager to review it before submitting another." />
+      ) : null}
 
       <AlertBanner message={error} />
 

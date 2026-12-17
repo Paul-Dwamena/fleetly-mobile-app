@@ -19,6 +19,12 @@ function LabeledPill({ label, badgeLabel, status }) {
 export default function AccidentListItem({ accident, onPress, isLast = false }) {
   const statusBadge = getStatusBadge(accident.status);
   const severityBadge = getSeverityBadge(accident.severity);
+  const registrationNumber =
+    accident.vehicle?.plateNumber ??
+    accident.vehicle?.registrationPlate ??
+    accident.vehicle?.registrationNumber ??
+    accident.vehicleRegistrationNumber ??
+    accident.registrationNumber;
 
   return (
     <TouchableOpacity
@@ -28,11 +34,16 @@ export default function AccidentListItem({ accident, onPress, isLast = false }) 
     >
       <View style={styles.content}>
         <Text style={[styles.title, localStyles.title]} numberOfLines={1}>
-          {accident.caseNumber}
+          Case Number: {accident.caseNumber}
         </Text>
         <Text style={[styles.meta, localStyles.meta]} numberOfLines={1}>
           {formatDateTime(accident.incidentDate)}
         </Text>
+        {registrationNumber ? (
+          <Text style={[styles.meta, localStyles.registration]} numberOfLines={1}>
+            {registrationNumber}
+          </Text>
+        ) : null}
         <View style={[styles.badgeRow, localStyles.metricsRow]}>
           <LabeledPill
             label="Status:"
@@ -62,6 +73,9 @@ const localStyles = StyleSheet.create({
   meta: {
     fontSize: 13,
     lineHeight: 18,
+  },
+  registration: {
+    marginTop: 1,
   },
   labeledPill: {
     flexDirection: 'row',
