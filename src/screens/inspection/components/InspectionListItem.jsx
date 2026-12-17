@@ -31,10 +31,10 @@ export default function InspectionListItem({ inspection, onPress, isLast = false
       activeOpacity={0.85}
     >
       <View style={styles.content}>
-        <Text style={styles.title} numberOfLines={1}>
+        <Text style={[styles.title, localStyles.title]} numberOfLines={1}>
           {inspection.templateName}
         </Text>
-        <Text style={styles.meta} numberOfLines={1}>
+        <Text style={[styles.meta, localStyles.meta]} numberOfLines={1}>
           {inspection.vehicleName} · {formatDateTime(inspection.inspectionDate)}
         </Text>
 
@@ -67,14 +67,22 @@ const localStyles = StyleSheet.create({
   metricsRow: {
     alignItems: 'center',
   },
+  title: {
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  meta: {
+    fontSize: 13,
+    lineHeight: 18,
+  },
   labeledPill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
   },
   inlineLabel: {
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 12,
+    lineHeight: 16,
     color: colors.slate[500],
     fontWeight: '600',
   },

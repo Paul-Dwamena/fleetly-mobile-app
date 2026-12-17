@@ -69,6 +69,8 @@ export default function SubmitVehicleRequestScreen({ navigation }) {
     setSubmitting(true);
 
     try {
+
+    
       await submitVehicleRequest({
         vehicleId,
         reason: reason.trim(),
@@ -123,6 +125,7 @@ export default function SubmitVehicleRequestScreen({ navigation }) {
         title="Request details"
         subtitle="Select a vehicle and explain your need"
         style={styles.section}
+        compactHeading
       >
         <VehicleSelector
           vehicles={vehicles}
@@ -144,6 +147,7 @@ export default function SubmitVehicleRequestScreen({ navigation }) {
           multiline
           numberOfLines={4}
           autoCapitalize="sentences"
+          compact
         />
       </Section>
 
@@ -154,6 +158,7 @@ export default function SubmitVehicleRequestScreen({ navigation }) {
         onPress={handleSubmitPress}
         loading={submitting}
         disabled={vehicles.length === 0}
+        compact
       />
 
       <ConfirmModal {...confirmModalProps} />

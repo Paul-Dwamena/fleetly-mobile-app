@@ -77,11 +77,13 @@ export default function InspectionListScreen() {
       <ScreenHeader
         title="Inspections"
         subtitle="Complete checks and review your history"
+        compact
       />
 
       <ScreenActionButton
         title="Start new inspection"
         onPress={() => navigation.navigate('SelectTemplate')}
+        compact
       />
 
       <AlertBanner message={error} />
@@ -95,13 +97,20 @@ export default function InspectionListScreen() {
         />
       ) : null}
 
-      <Section title="Your inspections" style={styles.section} contentStyle={{height: '100%'}} contentFlush>
+      <Section
+        title="Your inspections"
+        style={styles.section}
+        contentStyle={{height: '100%'}}
+        contentFlush
+        compactHeading
+      >
         {inspections.length === 0 ? (
           <View style={styles.emptyWrap}>
             <EmptyState
               icon="clipboard-outline"
               title="No inspections yet"
               message="Start a new inspection to record your daily vehicle check."
+              compact
             />
           </View>
         ) : (
@@ -135,6 +144,7 @@ const styles = StyleSheet.create({
   },
   section: {
     marginTop: 0,
+    fontSize: 10,
   },
   emptyWrap: {
     padding: spacing.xl,

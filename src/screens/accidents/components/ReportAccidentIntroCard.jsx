@@ -12,12 +12,12 @@ export default function ReportAccidentIntroCard({ vehicleName }) {
         respond quickly.
       </Text>
 
-      {vehicleName ? (
+      {/* {vehicleName ? (
         <View style={styles.vehiclePanel}>
           <Text style={styles.panelLabel}>Vehicle</Text>
           <Text style={styles.vehicleName}>{vehicleName}</Text>
         </View>
-      ) : null}
+      ) : null} */}
     </Card>
   );
 }
@@ -36,8 +36,8 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   description: {
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     color: colors.slate[600],
     marginBottom: spacing.lg,
   },
@@ -59,8 +59,8 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
   vehicleName: {
-    fontSize: 24,
-    lineHeight: 30,
+    fontSize: 18,
+    lineHeight: 24,
     fontWeight: '800',
     color: colors.slate[900],
   },

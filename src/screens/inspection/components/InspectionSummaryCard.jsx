@@ -20,7 +20,7 @@ export default function InspectionSummaryCard({ inspection }) {
       <View style={styles.header}>
         <View style={styles.topRow}>
           <Text style={styles.eyebrow}>Inspection</Text>
-          <StatusBadge label={outcome.label} status={outcome.status} />
+          <StatusBadge label={outcome.label} status={outcome.status} size="compact" />
         </View>
         <Text style={styles.title}>{inspection.templateName}</Text>
       </View>
@@ -48,14 +48,15 @@ export default function InspectionSummaryCard({ inspection }) {
         <Text style={styles.statsLabel}>Results</Text>
         <View style={styles.badgeRow}>
           {passedCount > 0 ? (
-            <StatusBadge label={`${passedCount} passed`} status="active" />
+            <StatusBadge label={`${passedCount} passed`} status="active" size="compact" />
           ) : null}
           <StatusBadge
             label={`${failedCount} failed`}
             status={hasFailures ? 'pending' : 'inactive'}
+            size="compact"
           />
           {totalCount > 0 ? (
-            <StatusBadge label={`${totalCount} total`} status="inactive" />
+            <StatusBadge label={`${totalCount} total`} status="inactive" size="compact" />
           ) : null}
         </View>
       </View>
@@ -65,53 +66,53 @@ export default function InspectionSummaryCard({ inspection }) {
 
 const styles = StyleSheet.create({
   card: {
-    marginBottom: spacing.lg,
+    marginBottom: spacing.md,
   },
   header: {
-    marginBottom: spacing.lg,
+    marginBottom: spacing.md,
   },
   topRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: spacing.md,
-    marginBottom: spacing.sm,
+    gap: spacing.sm,
+    marginBottom: spacing.xs,
   },
   eyebrow: {
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 11,
+    lineHeight: 14,
     fontWeight: '700',
     color: colors.primary[800],
     textTransform: 'uppercase',
-    letterSpacing: 0.6,
+    letterSpacing: 0.5,
   },
   title: {
-    fontSize: 19,
-    lineHeight: 26,
+    fontSize: 16,
+    lineHeight: 21,
     fontWeight: '700',
     color: colors.slate[900],
   },
   platePanel: {
     backgroundColor: colors.primary[50],
-    borderRadius: 14,
+    borderRadius: 10,
     borderWidth: 1,
     borderColor: colors.primary[100],
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.lg,
-    marginBottom: spacing.md,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+    marginBottom: spacing.sm,
   },
   panelLabel: {
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 11,
+    lineHeight: 14,
     fontWeight: '700',
     color: colors.primary[800],
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: spacing.xs,
+    marginBottom: 2,
   },
   plateNumber: {
-    fontSize: 24,
-    lineHeight: 30,
+    fontSize: 16,
+    lineHeight: 21,
     fontWeight: '800',
     color: colors.slate[900],
   },
@@ -119,26 +120,26 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: spacing.md,
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.lg,
+    gap: spacing.sm,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
     marginBottom: spacing.sm,
     backgroundColor: colors.slate[100],
-    borderRadius: 12,
+    borderRadius: 10,
     borderWidth: 1,
     borderColor: colors.slate[200],
   },
   completedLabel: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 12,
+    lineHeight: 16,
     fontWeight: '600',
     color: colors.slate[600],
     flexShrink: 0,
   },
   completedValue: {
     flex: 1,
-    fontSize: 15,
-    lineHeight: 20,
+    fontSize: 13,
+    lineHeight: 18,
     fontWeight: '600',
     color: colors.slate[900],
     textAlign: 'right',
@@ -147,44 +148,44 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: spacing.md,
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.lg,
-    marginBottom: spacing.lg,
+    gap: spacing.sm,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+    marginBottom: spacing.md,
     backgroundColor: colors.primary[50],
-    borderRadius: 12,
+    borderRadius: 10,
     borderWidth: 1,
     borderColor: colors.primary[100],
   },
   scoreLabel: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 12,
+    lineHeight: 16,
     fontWeight: '600',
     color: colors.primary[800],
   },
   scoreValue: {
-    fontSize: 18,
-    lineHeight: 24,
+    fontSize: 15,
+    lineHeight: 20,
     fontWeight: '800',
     color: colors.slate[900],
   },
   statsBlock: {
-    paddingTop: spacing.md,
+    paddingTop: spacing.sm,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colors.slate[200],
   },
   statsLabel: {
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 11,
+    lineHeight: 14,
     fontWeight: '700',
     color: colors.slate[600],
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: spacing.sm,
+    marginBottom: spacing.xs,
   },
   badgeRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: spacing.sm,
+    gap: spacing.xs,
   },
 });

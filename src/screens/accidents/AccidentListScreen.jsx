@@ -82,12 +82,14 @@ export default function AccidentListScreen() {
       <ScreenHeader
         title="Accidents"
         subtitle="Report incidents and track case updates from your fleet manager"
+        compact
       />
 
       <ScreenActionButton
         title="Report accident"
         variant="danger"
         onPress={() => navigation.navigate('ReportAccident')}
+        compact
       />
 
       <AlertBanner message={error} />
@@ -101,13 +103,19 @@ export default function AccidentListScreen() {
         />
       ) : null}
 
-      <Section title="Your accident reports" style={styles.section} contentFlush>
+      <Section
+        title="Your accident reports"
+        style={styles.section}
+        contentFlush
+        compactHeading
+      >
         {accidents.length === 0 ? (
           <View style={styles.emptyWrap}>
             <EmptyState
               icon="car-sport-outline"
               title="No accidents reported"
               message="Tap the button above to report an incident to your fleet manager."
+              compact
             />
           </View>
         ) : (
@@ -121,7 +129,9 @@ export default function AccidentListScreen() {
                   accident={item}
                   isLast={index === accidents.length - 1}
                   onPress={() =>
-                    navigation.navigate('AccidentDetail', { accidentId: item.id })
+                    navigation.navigate('ReportAccident', {
+                      accidentId: item.id,
+                    })
                   }
                 />
               )}

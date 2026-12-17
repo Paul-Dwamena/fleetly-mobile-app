@@ -71,7 +71,11 @@ export default function VehicleRequestSummaryCard({ request }) {
         <View style={styles.topRow}>
           <Text style={styles.eyebrow}>Vehicle request</Text>
           {statusBadge ? (
-            <StatusBadge label={statusBadge.label} status={statusBadge.status} />
+            <StatusBadge
+              label={statusBadge.label}
+              status={statusBadge.status}
+              size="compact"
+            />
           ) : null}
         </View>
         <Text style={styles.title}>{request.reason}</Text>
@@ -131,8 +135,8 @@ const styles = StyleSheet.create({
     letterSpacing: 0.6,
   },
   title: {
-    fontSize: 19,
-    lineHeight: 26,
+    fontSize: 17,
+    lineHeight: 23,
     fontWeight: '700',
     color: colors.slate[900],
   },
@@ -155,8 +159,8 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
   vehicleName: {
-    fontSize: 20,
-    lineHeight: 26,
+    fontSize: 16,
+    lineHeight: 22,
     fontWeight: '800',
     color: colors.slate[900],
   },
@@ -174,16 +178,16 @@ const styles = StyleSheet.create({
     borderColor: colors.slate[200],
   },
   submittedLabel: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 13,
+    lineHeight: 18,
     fontWeight: '600',
     color: colors.slate[600],
     flexShrink: 0,
   },
   submittedValue: {
     flex: 1,
-    fontSize: 15,
-    lineHeight: 20,
+    fontSize: 13,
+    lineHeight: 18,
     fontWeight: '600',
     color: colors.slate[900],
     textAlign: 'right',
@@ -196,8 +200,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   statusText: {
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 13,
+    lineHeight: 19,
     fontWeight: '500',
   },
 });

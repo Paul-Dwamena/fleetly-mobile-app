@@ -27,7 +27,7 @@ export default function StatCard({
   return (
     <View style={[isCell ? styles.cell : styles.card, isCell && getCellBorders(index)]}>
       <View style={styles.cardContent}>
-        <Icon name={icon} size={22} color={iconColor} />
+        <Icon name={icon} size={20} color={iconColor} />
         <Text style={styles.value} accessibilityRole="text">
           {value}
         </Text>
@@ -43,8 +43,8 @@ const styles = StyleSheet.create({
   cell: {
     width: '50%',
     alignItems: 'flex-start',
-    paddingVertical: spacing.lg,
-    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.md,
   },
   card: {
     flex: 1,
@@ -59,17 +59,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-start',
     gap: spacing.sm,
-    marginBottom: spacing.sm,
+    marginBottom: spacing.xs,
   },
   value: {
-    fontSize: 24,
-    lineHeight: 34,
+    fontSize: 16,
+    lineHeight: 24,
     fontWeight: '800',
     color: colors.slate[900],
   },
   title: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 13,
+    lineHeight: 18,
     fontWeight: '600',
     color: colors.slate[600],
     textAlign: 'left',

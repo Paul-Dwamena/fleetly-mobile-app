@@ -25,8 +25,8 @@ export const listItemStyles = StyleSheet.create({
     marginBottom: 2,
   },
   meta: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 12,
+    lineHeight: 18,
     color: colors.slate[500],
     marginBottom: spacing.xs,
   },

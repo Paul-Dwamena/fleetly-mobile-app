@@ -103,6 +103,7 @@ export default function ProfileScreen({ navigation }) {
       <ScreenHeader
         title="Profile"
         subtitle="Your account and work details"
+        compact
       />
 
       <AlertBanner message={error} />
@@ -122,27 +123,32 @@ export default function ProfileScreen({ navigation }) {
         title="Personal details"
         subtitle="Contact and license information"
         style={styles.section}
+        compactHeading
       >
         <ProfileDetailRow
           icon="call-outline"
           label="Phone"
           value={profile?.phoneNumber}
+          compact
         />
         <ProfileDetailRow
           icon="calendar-outline"
           label="Date of birth"
           value={formatDate(profile?.dateOfBirth)}
+          compact
         />
         <ProfileDetailRow
           icon="card-outline"
           label="License number"
           value={profile?.licenseNumber}
+          compact
         />
         <ProfileDetailRow
           icon="time-outline"
           label="License expiry"
           value={formatDate(profile?.licenseExpiryDate)}
           isLast
+          compact
         />
       </Section>
 
@@ -150,22 +156,26 @@ export default function ProfileScreen({ navigation }) {
         title="Work details"
         subtitle="Your employment information"
         style={styles.section}
+        compactHeading
       >
         <ProfileDetailRow
           icon="id-card-outline"
           label="Employee number"
           value={profile?.employeeNumber}
+          compact
         />
         <ProfileDetailRow
           icon="calendar-outline"
           label="Hire date"
           value={formatDate(profile?.hireDate)}
+          compact
         />
         <ProfileDetailRow
           icon="location-outline"
           label="Address"
           value={profile?.address}
           isLast
+          compact
         />
       </Section>
 
@@ -173,17 +183,20 @@ export default function ProfileScreen({ navigation }) {
         title="Emergency contact"
         subtitle="Who to reach in an emergency"
         style={styles.section}
+        compactHeading
       >
         <ProfileDetailRow
           icon="person-outline"
           label="Contact name"
           value={profile?.emergencyContactName}
+          compact
         />
         <ProfileDetailRow
           icon="call-outline"
           label="Contact phone"
           value={profile?.emergencyContactPhone}
           isLast
+          compact
         />
       </Section>
 
@@ -191,12 +204,14 @@ export default function ProfileScreen({ navigation }) {
         title="Security"
         subtitle="Manage your account access"
         style={styles.section}
+        compactHeading
       >
         <ProfileMenuRow
           icon="lock-closed-outline"
           label="Change password"
           onPress={() => navigation.navigate('ChangePassword')}
           isLast
+          compact
         />
       </Section>
 
@@ -204,6 +219,7 @@ export default function ProfileScreen({ navigation }) {
         title="Sign out"
         variant="danger"
         onPress={handleLogoutPress}
+        compact
       />
 
       <ConfirmModal {...confirmModalProps} />

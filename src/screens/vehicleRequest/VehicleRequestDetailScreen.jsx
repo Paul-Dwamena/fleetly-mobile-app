@@ -28,22 +28,26 @@ export default function VehicleRequestDetailScreen({ route }) {
         title="Request information"
         subtitle="Vehicle and submission details"
         style={styles.section}
+        compactHeading
       >
         <ProfileDetailRow
           icon="car-outline"
           label="Vehicle"
           value={request.vehicleName}
+          compact
         />
         <ProfileDetailRow
           icon="person-outline"
           label="Driver"
           value={request.driverName}
+          compact
         />
         <ProfileDetailRow
           icon="time-outline"
           label="Submitted"
           value={formatDateTime(request.createdAt)}
           isLast={!hasReviewDetails}
+          compact
         />
       </Section>
 
@@ -52,6 +56,7 @@ export default function VehicleRequestDetailScreen({ route }) {
           title="Review"
           subtitle="Fleet manager response"
           style={styles.section}
+          compactHeading
         >
           {request.reviewedByName ? (
             <ProfileDetailRow
@@ -59,6 +64,7 @@ export default function VehicleRequestDetailScreen({ route }) {
               label="Reviewed by"
               value={request.reviewedByName}
               isLast={!request.reviewedAt && !request.adminComment}
+              compact
             />
           ) : null}
           {request.reviewedAt ? (
@@ -67,6 +73,7 @@ export default function VehicleRequestDetailScreen({ route }) {
               label="Reviewed"
               value={formatDateTime(request.reviewedAt)}
               isLast={!request.adminComment}
+              compact
             />
           ) : null}
           {request.adminComment ? (
@@ -75,6 +82,7 @@ export default function VehicleRequestDetailScreen({ route }) {
               label="Comment"
               value={request.adminComment}
               isLast
+              compact
             />
           ) : null}
         </Section>

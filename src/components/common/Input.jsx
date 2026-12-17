@@ -21,6 +21,7 @@ export default function Input({
   autoCapitalize = 'none',
   multiline = false,
   numberOfLines = 1,
+  compact = false,
   style,
 }) {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
@@ -29,7 +30,9 @@ export default function Input({
 
   return (
     <View style={[styles.container, style]}>
-      {label ? <Text style={styles.label}>{label}</Text> : null}
+      {label ? (
+        <Text style={[styles.label, compact && styles.compactLabel]}>{label}</Text>
+      ) : null}
       <View style={styles.inputWrapper}>
         <TextInput
           value={value}
@@ -46,6 +49,7 @@ export default function Input({
           onBlur={() => setIsFocused(false)}
           style={[
             styles.input,
+            compact && styles.compactInput,
             multiline && styles.inputMultiline,
             isFocused && !error && styles.inputFocused,
             error && styles.inputError,
@@ -81,6 +85,10 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
     fontWeight: '700',
   },
+  compactLabel: {
+    fontSize: 13,
+    lineHeight: 18,
+  },
   inputWrapper: {
     position: 'relative',
   },
@@ -95,6 +103,9 @@ const styles = StyleSheet.create({
     color: colors.slate[900],
     backgroundColor: surfaces.card,
     ...shadows.sm,
+  },
+  compactInput: {
+    fontSize: 14,
   },
   inputFocused: {
     borderColor: colors.primary[500],

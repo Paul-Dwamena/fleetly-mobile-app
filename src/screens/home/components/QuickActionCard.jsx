@@ -25,7 +25,7 @@ export default function QuickActionCard({
       </View>
 
       <View style={styles.content}>
-        <Icon name={icon} size={26} color={iconColor} style={styles.icon} />
+        <Icon name={icon} size={22} color={iconColor} style={styles.icon} />
 
         <Text style={styles.title} numberOfLines={2}>
           {title}
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
     ...borders.light,
     ...shadows.sm,
     overflow: 'hidden',
-    minHeight: 168,
+    minHeight: 144,
   },
   bgIconWrap: {
     position: 'absolute',
@@ -58,16 +58,16 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    padding: spacing.md,
+    padding: spacing.sm,
     alignItems: 'flex-start',
     justifyContent: 'center',
   },
   icon: {
-    marginBottom: spacing.sm,
+    marginBottom: spacing.xs,
   },
   title: {
-    fontSize: 16,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 19,
     fontWeight: '700',
     color: colors.slate[900],
     marginBottom: spacing.xs,

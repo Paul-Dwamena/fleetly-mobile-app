@@ -45,8 +45,8 @@ const styles = StyleSheet.create({
     letterSpacing: 0.6,
   },
   description: {
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     color: colors.slate[600],
   },
 });

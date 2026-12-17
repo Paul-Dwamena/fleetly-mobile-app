@@ -3,37 +3,25 @@ import { Alert, StyleSheet } from 'react-native';
 import {
   AlertBanner,
   Button,
-  ConfirmModal,
-  Input,
   LoadingSpinner,
   Screen,
   ScreenActionButton,
-  Section,
-  useConfirmModal,
 } from '../../components/common';
-import ProfileDetailRow from '../profile/components/ProfileDetailRow';
 import TrainingSummaryCard from './components/TrainingSummaryCard';
-import { completeTraining, getTraining } from '../../services/trainingService';
-import { getApiError } from '../../utils/api/error';
-import { formatDate } from '../../utils/format/date';
-import { spacing } from '../../theme';
 import {
-  canSubmitCompletion,
-  getTodayIsoDate,
-  hasSubmittedDetails,
-} from './utils/trainingStatus';
+  getTraining,
+  submitTrainingCompletion,
+} from '../../services/trainingService';
+import { getApiError } from '../../utils/api/error';
+import { spacing } from '../../theme';
+import { canSubmitCompletion } from './utils/trainingStatus';
 
 export default function TrainingDetailScreen({ route, navigation }) {
   const { trainingId } = route.params;
-  const { confirm, confirmModalProps } = useConfirmModal();
   const [training, setTraining] = useState(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
-  const [issueDate, setIssueDate] = useState('');
-  const [expiryDate, setExpiryDate] = useState('');
-  const [completionDate, setCompletionDate] = useState(getTodayIsoDate());
-  const [certificateUrl, setCertificateUrl] = useState('');
   const scrollRef = useRef(null);
 
   const showError = (message) => {
@@ -56,7 +44,6 @@ export default function TrainingDetailScreen({ route, navigation }) {
         setLoading(true);
         const data = await getTraining(trainingId);
         setTraining(data);
-        setCompletionDate(data.completionDate ?? getTodayIsoDate());
       } catch (err) {
         showError(getApiError(err));
       } finally {
@@ -78,46 +65,35 @@ export default function TrainingDetailScreen({ route, navigation }) {
     setSubmitting(true);
 
     try {
-      const payload = {
-        issueDate: issueDate.trim(),
-        expiryDate: expiryDate.trim(),
-        completionDate: completionDate.trim(),
-        certificateUrl: certificateUrl.trim(),
-      };
+      await submitTrainingCompletion(trainingId);
+      setTraining((current) => (
+        current ? { ...current, status: 'PENDING_VERIFICATION' } : current
+      ));
 
-      await completeTraining(trainingId, payload);
+      try {
+        const refreshedTraining = await getTraining(trainingId);
+        const refreshedStatus = refreshedTraining.status;
+        setTraining({
+          ...refreshedTraining,
+          status: !refreshedStatus || canSubmitCompletion(refreshedStatus)
+            ? 'PENDING_VERIFICATION'
+            : refreshedStatus,
+        });
+      } catch (refreshError) {
+        showError(
+          `Your submission was received, but the latest status could not be refreshed. ${getApiError(refreshError)}`,
+        );
+      }
 
       Alert.alert(
-        'Training completed',
-        'Your certificate details have been submitted successfully.',
-        [{ text: 'OK', onPress: () => navigation.goBack() }],
+        'Submitted for verification',
+        'Your training completion has been submitted for verification.',
       );
     } catch (err) {
       showError(getApiError(err));
-      throw err;
     } finally {
       setSubmitting(false);
     }
-  };
-
-  const handleSubmitPress = () => {
-    if (
-      !issueDate.trim() ||
-      !expiryDate.trim() ||
-      !completionDate.trim() ||
-      !certificateUrl.trim()
-    ) {
-      showError('Please fill in all certificate details.');
-      return;
-    }
-
-    confirm({
-      title: 'Complete training?',
-      message:
-        'Your certificate details will be submitted to your fleet manager.',
-      confirmLabel: 'Submit',
-      onConfirm: submitTraining,
-    });
   };
 
   if (loading) {
@@ -128,8 +104,7 @@ export default function TrainingDetailScreen({ route, navigation }) {
     );
   }
 
-  const showForm = training && canSubmitCompletion(training.status);
-  const showCompletionDetails = training && hasSubmittedDetails(training);
+  const showSubmitButton = training && canSubmitCompletion(training.status);
 
   return (
     <Screen scroll scrollRef={scrollRef}>
@@ -149,104 +124,16 @@ export default function TrainingDetailScreen({ route, navigation }) {
         <>
           <TrainingSummaryCard training={training} />
 
-          <Section
-            title="Training details"
-            subtitle="Course and schedule information"
-            style={styles.section}
-          >
-            <ProfileDetailRow
-              icon="person-outline"
-              label="Instructor"
-              value={training.instructor}
-            />
-            <ProfileDetailRow
-              icon="location-outline"
-              label="Location"
-              value={training.location}
-            />
-            <ProfileDetailRow
-              icon="calendar-outline"
-              label="Scheduled"
-              value={formatDate(training.scheduledDate)}
-            />
-            {showCompletionDetails ? (
-              <ProfileDetailRow
-                icon="checkmark-circle-outline"
-                label="Completed"
-                value={formatDate(training.completionDate)}
-                isLast
-              />
-            ) : (
-              <ProfileDetailRow
-                icon="person-outline"
-                label="Driver"
-                value={training.driverName}
-                isLast
-              />
-            )}
-          </Section>
+          {error ? <AlertBanner message={error} /> : null}
 
-          {showForm ? (
-            <>
-              <Section
-                title="Certificate details"
-                subtitle="Enter your training certificate information"
-                style={styles.section}
-              >
-                <Input
-                  label="Issue date"
-                  value={issueDate}
-                  onChangeText={(text) => {
-                    clearError();
-                    setIssueDate(text);
-                  }}
-                  placeholder="YYYY-MM-DD"
-                  autoCapitalize="none"
-                />
-                <Input
-                  label="Expiry date"
-                  value={expiryDate}
-                  onChangeText={(text) => {
-                    clearError();
-                    setExpiryDate(text);
-                  }}
-                  placeholder="YYYY-MM-DD"
-                  autoCapitalize="none"
-                />
-                <Input
-                  label="Completion date"
-                  value={completionDate}
-                  onChangeText={(text) => {
-                    clearError();
-                    setCompletionDate(text);
-                  }}
-                  placeholder="YYYY-MM-DD"
-                  autoCapitalize="none"
-                />
-                <Input
-                  label="Certificate URL"
-                  value={certificateUrl}
-                  onChangeText={(text) => {
-                    clearError();
-                    setCertificateUrl(text);
-                  }}
-                  placeholder="https://example.com/certificate.pdf"
-                  autoCapitalize="none"
-                  keyboardType="url"
-                />
-              </Section>
-
-              <AlertBanner message={error} />
-
-              <ScreenActionButton
-                title="Complete training"
-                onPress={handleSubmitPress}
-                loading={submitting}
-              />
-            </>
+          {showSubmitButton ? (
+            <ScreenActionButton
+              title="Submit training completion"
+              onPress={submitTraining}
+              loading={submitting}
+              compact
+            />
           ) : null}
-
-          <ConfirmModal {...confirmModalProps} />
         </>
       ) : null}
     </Screen>
@@ -256,8 +143,5 @@ export default function TrainingDetailScreen({ route, navigation }) {
 const styles = StyleSheet.create({
   backButton: {
     marginBottom: spacing.lg,
-  },
-  section: {
-    marginTop: 0,
   },
 });

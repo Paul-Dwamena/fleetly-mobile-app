@@ -21,8 +21,12 @@ export function getStatusBadge(status) {
 export function getSeverityBadge(severity) {
   const normalized = severity?.toUpperCase();
 
-  if (normalized === 'CRITICAL' || normalized === 'FATAL') {
-    return { label: 'Critical', status: 'danger' };
+  if (
+    normalized === 'CRITICAL_TOTAL_LOSS' ||
+    normalized === 'CRITICAL' ||
+    normalized === 'FATAL'
+  ) {
+    return { label: 'Critical total loss', status: 'danger' };
   }
 
   if (normalized === 'MAJOR' || normalized === 'SEVERE') {

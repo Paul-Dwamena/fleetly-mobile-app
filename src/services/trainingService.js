@@ -10,7 +10,9 @@ export const getTraining = async (trainingId) => {
   return response.data;
 };
 
-export const completeTraining = async (trainingId, data = {}) => {
-  const response = await api.post(`/trainings/${trainingId}/complete`, data);
+export const submitTrainingCompletion = async (trainingId) => {
+  const response = await api.post(
+    `/trainings/${trainingId}/me/submit-completion`
+  );
   return response.data;
 };

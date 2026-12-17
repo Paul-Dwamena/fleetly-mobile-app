@@ -49,7 +49,11 @@ export default function ProfileSummaryCard({ profile, authUser }) {
         <View style={styles.topRow}>
           <Text style={styles.eyebrow}>Driver profile</Text>
           {statusBadge ? (
-            <StatusBadge label={statusBadge.label} status={statusBadge.status} />
+            <StatusBadge
+              label={statusBadge.label}
+              status={statusBadge.status}
+              size="compact"
+            />
           ) : null}
         </View>
       </View>
@@ -115,15 +119,15 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   name: {
-    fontSize: 19,
-    lineHeight: 26,
+    fontSize: 17,
+    lineHeight: 23,
     fontWeight: '700',
     color: colors.slate[900],
     marginBottom: spacing.xs,
   },
   email: {
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     color: colors.slate[600],
     fontWeight: '500',
   },
@@ -146,8 +150,8 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
   panelValue: {
-    fontSize: 17,
-    lineHeight: 24,
+    fontSize: 15,
+    lineHeight: 21,
     fontWeight: '700',
     color: colors.slate[900],
   },
@@ -164,15 +168,15 @@ const styles = StyleSheet.create({
     borderColor: colors.slate[200],
   },
   expiryLabel: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 13,
+    lineHeight: 18,
     fontWeight: '600',
     color: colors.slate[600],
   },
   expiryValue: {
     flex: 1,
-    fontSize: 15,
-    lineHeight: 20,
+    fontSize: 14,
+    lineHeight: 18,
     fontWeight: '600',
     color: colors.slate[900],
     textAlign: 'right',

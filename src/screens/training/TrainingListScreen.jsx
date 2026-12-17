@@ -75,6 +75,7 @@ export default function TrainingListScreen({ navigation }) {
       <ScreenHeader
         title="Training"
         subtitle="Complete assigned courses to stay compliant with fleet requirements"
+        compact
       />
 
       <AlertBanner message={error} />
@@ -88,7 +89,13 @@ export default function TrainingListScreen({ navigation }) {
         />
       ) : null}
 
-      <Section title="Your trainings" style={styles.section} contentStyle={{height: '100%'}} contentFlush>
+      <Section
+        title="Your trainings"
+        style={styles.section}
+        contentStyle={{height: '100%'}}
+        contentFlush
+        compactHeading
+      >
         {trainings.length === 0 ? (
           <View style={styles.emptyWrap}>
             <EmptyState

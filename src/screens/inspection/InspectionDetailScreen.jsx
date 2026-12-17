@@ -69,7 +69,12 @@ export default function InspectionDetailScreen({ route, navigation }) {
         <>
           <InspectionSummaryCard inspection={inspection} />
 
-          <Section title="Checklist results" style={styles.section} contentFlush>
+          <Section
+            title="Checklist results"
+            style={styles.section}
+            contentFlush
+            compactHeading
+          >
             {items.map((item, index) => (
               <InspectionChecklistResultItem
                 key={`${item.question}-${index}`}

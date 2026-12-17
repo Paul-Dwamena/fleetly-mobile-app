@@ -74,8 +74,8 @@ const styles = StyleSheet.create({
     marginBottom: spacing.lg,
   },
   label: {
-    fontSize: 16,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     color: colors.slate[800],
     marginBottom: spacing.sm,
     fontWeight: '700',
@@ -97,8 +97,8 @@ const styles = StyleSheet.create({
     borderColor: colors.slate[300],
   },
   buttonText: {
-    fontSize: 16,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     fontWeight: '600',
   },
   buttonTextActive: {

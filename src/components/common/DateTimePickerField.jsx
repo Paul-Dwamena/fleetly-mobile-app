@@ -18,6 +18,7 @@ export default function DateTimePickerField({
   onChange,
   maximumDate = new Date(),
   minimumDate,
+  compact = false,
   style,
 }) {
   const [androidStep, setAndroidStep] = useState(null);
@@ -62,7 +63,9 @@ export default function DateTimePickerField({
 
   return (
     <View style={[styles.container, style]}>
-      {label ? <Text style={styles.label}>{label}</Text> : null}
+      {label ? (
+        <Text style={[styles.label, compact && styles.compactLabel]}>{label}</Text>
+      ) : null}
 
       {Platform.OS === 'ios' ? (
         <View style={styles.iosPickerWrap}>
@@ -85,7 +88,9 @@ export default function DateTimePickerField({
             accessibilityRole="button"
             accessibilityLabel={label}
           >
-            <Text style={styles.fieldText}>{displayValue}</Text>
+            <Text style={[styles.fieldText, compact && styles.compactFieldText]}>
+              {displayValue}
+            </Text>
             <Icon name="calendar-outline" size={22} color={colors.primary[600]} />
           </TouchableOpacity>
 
@@ -124,6 +129,10 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
     fontWeight: '700',
   },
+  compactLabel: {
+    fontSize: 13,
+    lineHeight: 18,
+  },
   field: {
     minHeight: 48,
     borderWidth: 1.5,
@@ -143,6 +152,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.slate[900],
     fontWeight: '500',
+  },
+  compactFieldText: {
+    fontSize: 14,
   },
   iosPickerWrap: {
     borderWidth: 1.5,

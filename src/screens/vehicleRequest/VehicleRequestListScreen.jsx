@@ -80,11 +80,13 @@ export default function VehicleRequestListScreen({ navigation }) {
       <ScreenHeader
         title="Vehicle requests"
         subtitle="Request a replacement vehicle when yours is unavailable"
+        compact
       />
 
       <ScreenActionButton
         title="New vehicle request"
         onPress={() => navigation.navigate('SubmitVehicleRequest')}
+        compact
       />
 
       <AlertBanner message={error} />
@@ -98,7 +100,13 @@ export default function VehicleRequestListScreen({ navigation }) {
         />
       ) : null}
 
-      <Section title="Your requests" style={styles.section} contentStyle={{height: '100%'}} contentFlush>
+      <Section
+        title="Your requests"
+        style={styles.section}
+        contentStyle={{height: '100%'}}
+        contentFlush
+        compactHeading
+      >
         {requests.length === 0 ? (
           <View style={styles.emptyWrap}>
             <EmptyState

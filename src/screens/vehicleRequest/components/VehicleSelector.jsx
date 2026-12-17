@@ -51,7 +51,7 @@ export default function VehicleSelector({ vehicles, value, onChange }) {
               </View>
               <Icon
                 name={isActive ? 'checkmark-circle' : 'car-outline'}
-                size={22}
+                size={20}
                 color={isActive ? colors.primary[700] : colors.slate[400]}
               />
             </TouchableOpacity>
@@ -67,15 +67,15 @@ const styles = StyleSheet.create({
     marginBottom: spacing.lg,
   },
   label: {
-    fontSize: 16,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     color: colors.slate[800],
     marginBottom: spacing.sm,
     fontWeight: '700',
   },
   emptyText: {
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     color: colors.slate[500],
   },
   list: {
@@ -106,8 +106,8 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   plate: {
-    fontSize: 17,
-    lineHeight: 22,
+    fontSize: 15,
+    lineHeight: 20,
     color: colors.slate[900],
     fontWeight: '800',
     letterSpacing: 0.5,
@@ -117,8 +117,8 @@ const styles = StyleSheet.create({
     color: colors.primary[800],
   },
   details: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 13,
+    lineHeight: 18,
     color: colors.slate[600],
   },
   detailsActive: {

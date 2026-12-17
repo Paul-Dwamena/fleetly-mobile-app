@@ -29,28 +29,33 @@ export default function IssueListScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
 
-  const loadIssues = async (isRefresh = false) => {
-    try {
-      if (isRefresh) {
-        setRefreshing(true);
-      } else {
-        setLoading(true);
-      }
-
-      setError('');
-      const data = await getMyIssues();
-      const list = Array.isArray(data) ? data : data?.content ?? [];
-      list.sort(
-        (a, b) => new Date(b.reportedAt).getTime() - new Date(a.reportedAt).getTime(),
-      );
-      setIssues(list);
-    } catch (err) {
-      setError(getApiError(err));
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
+ const loadIssues = async (isRefresh = false) => {
+  try {
+    if (isRefresh) {
+      setRefreshing(true);
+    } else {
+      setLoading(true);
     }
-  };
+
+    setError('');
+
+    const data = await getMyIssues();
+    const list = Array.isArray(data) ? data : data?.content ?? [];
+
+    list.sort(
+      (a, b) =>
+        new Date(b.reportedAt).getTime() -
+        new Date(a.reportedAt).getTime(),
+    );
+
+    setIssues(list);
+  } catch (err) {
+    setError(getApiError(err));
+  } finally {
+    setLoading(false);
+    setRefreshing(false);
+  }
+};
 
   useFocusEffect(
     useCallback(() => {
@@ -81,12 +86,14 @@ export default function IssueListScreen() {
       <ScreenHeader
         title="Issues"
         subtitle="Report problems and track responses from your fleet manager"
+        compact
       />
 
       <ScreenActionButton
         title="Report an issue"
         variant="danger"
         onPress={() => navigation.navigate('ReportIssue')}
+        compact
       />
 
       <AlertBanner message={error} />
@@ -100,13 +107,20 @@ export default function IssueListScreen() {
         />
       ) : null}
 
-      <Section title="Your reported issues" style={styles.section} contentStyle={{height: '100%'}} contentFlush>
+      <Section
+        title="Your reported issues"
+        style={styles.section}
+        contentStyle={{ height: '100%' }}
+        contentFlush
+        compactHeading
+      >
         {issues.length === 0 ? (
           <View style={styles.emptyWrap}>
             <EmptyState
               icon="warning-outline"
               title="No issues reported"
               message="Tap the button above to tell your fleet manager about a vehicle problem."
+              compact
             />
           </View>
         ) : (
@@ -117,11 +131,14 @@ export default function IssueListScreen() {
               scrollEnabled={false}
               renderItem={({ item, index }) => (
                 <IssueListItem
-                  issue={item}
+                  report={item}
+                  onPress={() => {
+                  
+                    navigation.navigate('IssueDetail', {
+                      report: item,
+                    });
+                  }}
                   isLast={index === issues.length - 1}
-                  onPress={() =>
-                    navigation.navigate('IssueDetail', { issueId: item.id })
-                  }
                 />
               )}
             />

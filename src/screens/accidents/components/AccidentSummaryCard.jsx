@@ -28,7 +28,11 @@ export default function AccidentSummaryCard({ accident }) {
         <View style={styles.topRow}>
           <Text style={styles.eyebrow}>Accident</Text>
           {statusBadge ? (
-            <StatusBadge label={statusBadge.label} status={statusBadge.status} />
+            <StatusBadge
+              label={statusBadge.label}
+              status={statusBadge.status}
+              size="compact"
+            />
           ) : null}
         </View>
         <Text style={styles.title}>{accident.caseNumber}</Text>
@@ -64,7 +68,11 @@ export default function AccidentSummaryCard({ accident }) {
       {severityBadge ? (
         <View style={styles.severityBlock}>
           <Text style={styles.severityLabel}>Severity</Text>
-          <StatusBadge label={severityBadge.label} status={severityBadge.status} />
+          <StatusBadge
+            label={severityBadge.label}
+            status={severityBadge.status}
+            size="compact"
+          />
         </View>
       ) : null}
 
@@ -110,15 +118,15 @@ const styles = StyleSheet.create({
     letterSpacing: 0.6,
   },
   title: {
-    fontSize: 19,
-    lineHeight: 26,
+    fontSize: 17,
+    lineHeight: 23,
     fontWeight: '700',
     color: colors.slate[900],
     marginBottom: spacing.xs,
   },
   description: {
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     color: colors.slate[600],
   },
   vehiclePanel: {
@@ -140,8 +148,8 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
   vehicleName: {
-    fontSize: 20,
-    lineHeight: 26,
+    fontSize: 16,
+    lineHeight: 22,
     fontWeight: '800',
     color: colors.slate[900],
   },
@@ -166,16 +174,16 @@ const styles = StyleSheet.create({
     borderColor: colors.slate[200],
   },
   infoLabel: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 13,
+    lineHeight: 18,
     fontWeight: '600',
     color: colors.slate[600],
     flexShrink: 0,
   },
   infoValue: {
     flex: 1,
-    fontSize: 15,
-    lineHeight: 20,
+    fontSize: 14,
+    lineHeight: 18,
     fontWeight: '600',
     color: colors.slate[900],
     textAlign: 'right',
@@ -191,8 +199,8 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   severityLabel: {
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 12,
+    lineHeight: 16,
     fontWeight: '700',
     color: colors.slate[600],
     textTransform: 'uppercase',
@@ -206,8 +214,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   statusText: {
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 13,
+    lineHeight: 19,
     fontWeight: '500',
   },
 });

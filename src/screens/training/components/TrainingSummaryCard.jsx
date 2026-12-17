@@ -23,7 +23,11 @@ export default function TrainingSummaryCard({ training }) {
         <View style={styles.topRow}>
           <Text style={styles.eyebrow}>Training</Text>
           {statusBadge ? (
-            <StatusBadge label={statusBadge.label} status={statusBadge.status} />
+            <StatusBadge
+              label={statusBadge.label}
+              status={statusBadge.status}
+              size="compact"
+            />
           ) : null}
         </View>
         <Text style={styles.title}>{training.trainingName}</Text>
@@ -88,14 +92,14 @@ const styles = StyleSheet.create({
     letterSpacing: 0.6,
   },
   title: {
-    fontSize: 19,
-    lineHeight: 26,
+    fontSize: 17,
+    lineHeight: 23,
     fontWeight: '700',
     color: colors.slate[900],
   },
   description: {
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     color: colors.slate[600],
     marginBottom: spacing.md,
   },
@@ -118,8 +122,8 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
   panelValue: {
-    fontSize: 16,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     fontWeight: '600',
     color: colors.slate[900],
   },
@@ -137,16 +141,16 @@ const styles = StyleSheet.create({
     borderColor: colors.slate[200],
   },
   dateLabel: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 13,
+    lineHeight: 18,
     fontWeight: '600',
     color: colors.slate[600],
     flexShrink: 0,
   },
   dateValue: {
     flex: 1,
-    fontSize: 15,
-    lineHeight: 20,
+    fontSize: 13,
+    lineHeight: 18,
     fontWeight: '600',
     color: colors.slate[900],
     textAlign: 'right',
@@ -161,8 +165,8 @@ const styles = StyleSheet.create({
     borderColor: colors.primary[200],
   },
   completeText: {
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     color: colors.success[700],
     fontWeight: '500',
   },

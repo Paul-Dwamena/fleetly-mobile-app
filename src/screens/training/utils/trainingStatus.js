@@ -5,8 +5,17 @@ export function getStatusBadge(status) {
     return { label: 'Completed', status: 'active' };
   }
 
-  if (normalized === 'IN_REVIEW') {
-    return { label: 'In review', status: 'review' };
+  if (
+    normalized === 'IN_REVIEW' ||
+    normalized === 'PENDING_VERIFICATION' ||
+    normalized === 'SUBMITTED' ||
+    normalized === 'COMPLETION_SUBMITTED'
+  ) {
+    return { label: 'Pending Verification', status: 'review' };
+  }
+
+  if (normalized === 'CANCELLED' || normalized === 'CANCELED') {
+    return { label: 'Cancelled', status: 'danger' };
   }
 
   if (normalized === 'SCHEDULED') {
@@ -34,13 +43,14 @@ export function getStatusBadge(status) {
 
 export function canSubmitCompletion(status) {
   const normalized = status?.toUpperCase();
-  return !['IN_REVIEW', 'COMPLETED', 'APPROVED'].includes(normalized);
-}
-
-export function hasSubmittedDetails(training) {
-  return Boolean(training?.completionDate);
-}
-
-export function getTodayIsoDate() {
-  return new Date().toISOString().slice(0, 10);
+  return Boolean(normalized) && ![
+    'IN_REVIEW',
+    'PENDING_VERIFICATION',
+    'SUBMITTED',
+    'COMPLETION_SUBMITTED',
+    'COMPLETED',
+    'APPROVED',
+    'CANCELLED',
+    'CANCELED',
+  ].includes(normalized);
 }

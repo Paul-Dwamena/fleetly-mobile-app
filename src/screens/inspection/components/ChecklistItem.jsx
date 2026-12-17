@@ -76,6 +76,7 @@ export default function ChecklistItem({
           onChangeText={onRemarksChange}
           placeholder="Describe the issue (optional)"
           style={styles.remarksInput}
+          compact
         />
       ) : null}
     </View>
@@ -95,15 +96,15 @@ const styles = StyleSheet.create({
     marginBottom: 0,
   },
   label: {
-    fontSize: 16,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     color: colors.slate[900],
     fontWeight: '600',
     marginBottom: 10,
   },
   description: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 13,
+    lineHeight: 18,
     color: colors.slate[600],
     marginBottom: spacing.md,
   },
@@ -144,8 +145,8 @@ const styles = StyleSheet.create({
     borderColor: colors.danger[500],
   },
   toggleText: {
-    fontSize: 16,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     fontWeight: '700',
   },
   toggleTextActive: {

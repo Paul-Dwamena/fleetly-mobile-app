@@ -89,6 +89,7 @@ export default function SelectTemplateScreen() {
         subtitle="Choose the inspection type for your vehicle check"
         style={styles.section}
         contentFlush
+        compactHeading
       >
         {templates.length === 0 ? (
           <View style={styles.emptyWrap}>
@@ -96,6 +97,7 @@ export default function SelectTemplateScreen() {
               icon="clipboard-outline"
               title="No templates available"
               message="Check back later or contact your fleet manager."
+              compact
             />
           </View>
         ) : (

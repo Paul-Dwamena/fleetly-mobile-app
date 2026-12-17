@@ -28,6 +28,7 @@ export default function ScreenActionButton({
   variant = 'primary',
   disabled = false,
   loading = false,
+  compact = false,
   style,
 }) {
   const variantStyle = variants[variant] || variants.primary;
@@ -54,7 +55,13 @@ export default function ScreenActionButton({
         <ActivityIndicator color={variantStyle.textColor} />
       ) : (
         <>
-          <Text style={[styles.text, { color: variantStyle.textColor }]}>
+          <Text
+            style={[
+              styles.text,
+              compact && styles.compactText,
+              { color: variantStyle.textColor },
+            ]}
+          >
             {title}
           </Text>
           <View style={styles.arrow}>
@@ -85,6 +92,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     flex: 1,
     paddingRight: spacing.xl,
+  },
+  compactText: {
+    fontSize: 14,
+    lineHeight: 20,
   },
   arrow: {
     position: 'absolute',

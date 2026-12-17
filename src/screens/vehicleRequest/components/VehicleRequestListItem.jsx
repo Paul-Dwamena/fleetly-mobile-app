@@ -26,10 +26,10 @@ export default function VehicleRequestListItem({ request, onPress, isLast = fals
       activeOpacity={0.85}
     >
       <View style={styles.content}>
-        <Text style={styles.title} numberOfLines={2}>
+        <Text style={[styles.title, localStyles.title]} numberOfLines={2}>
           {request.reason}
         </Text>
-        <Text style={styles.meta} numberOfLines={1}>
+        <Text style={[styles.meta, localStyles.meta]} numberOfLines={1}>
           {request.vehicleName} · {formatDateTime(request.createdAt)}
         </Text>
         <View style={[styles.badgeRow, localStyles.metricsRow]}>
@@ -46,6 +46,14 @@ export default function VehicleRequestListItem({ request, onPress, isLast = fals
 }
 
 const localStyles = StyleSheet.create({
+  title: {
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  meta: {
+    fontSize: 13,
+    lineHeight: 18,
+  },
   metricsRow: {
     alignItems: 'center',
   },
@@ -55,8 +63,8 @@ const localStyles = StyleSheet.create({
     gap: spacing.xs,
   },
   inlineLabel: {
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 12,
+    lineHeight: 16,
     color: colors.slate[500],
     fontWeight: '600',
   },

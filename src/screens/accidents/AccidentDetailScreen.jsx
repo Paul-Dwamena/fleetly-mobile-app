@@ -71,32 +71,38 @@ export default function AccidentDetailScreen({ route, navigation }) {
             title="Case information"
             subtitle="Incident and vehicle details"
             style={styles.section}
+            compactHeading
           >
             <ProfileDetailRow
               icon="car-outline"
               label="Vehicle"
               value={accident.vehicle?.vehicleName}
+              compact
             />
             <ProfileDetailRow
               icon="card-outline"
               label="Plate number"
               value={accident.vehicle?.plateNumber}
+              compact
             />
             <ProfileDetailRow
               icon="location-outline"
               label="Location"
               value={accident.location}
+              compact
             />
             <ProfileDetailRow
               icon="time-outline"
               label="Incident date"
               value={formatDateTime(accident.incidentDate)}
+              compact
             />
             <ProfileDetailRow
               icon="alert-circle-outline"
               label="Severity"
               value={severityBadge?.label ?? accident.severity}
               isLast={!accident.driver?.fullName}
+              compact
             />
             {accident.driver?.fullName ? (
               <ProfileDetailRow
@@ -104,6 +110,7 @@ export default function AccidentDetailScreen({ route, navigation }) {
                 label="Driver"
                 value={accident.driver.fullName}
                 isLast
+                compact
               />
             ) : null}
           </Section>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { TouchableOpacity, Text, View } from 'react-native';
+import { TouchableOpacity, Text, View, StyleSheet } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { StatusBadge } from '../../../components/common';
 import { listItemStyles as styles } from '../../../components/common/listItemStyles';
@@ -18,11 +18,11 @@ export default function TrainingListItem({ training, onPress, isLast = false }) 
       activeOpacity={0.85}
     >
       <View style={styles.content}>
-        <Text style={styles.title} numberOfLines={1}>
+        <Text style={[styles.title, localStyles.title]} numberOfLines={1}>
           {training.trainingName}
         </Text>
         {scheduledLabel || training.location ? (
-          <Text style={styles.meta} numberOfLines={1}>
+          <Text style={[styles.meta, localStyles.meta]} numberOfLines={1}>
             {[scheduledLabel, training.location].filter(Boolean).join(' · ')}
           </Text>
         ) : null}
@@ -38,3 +38,14 @@ export default function TrainingListItem({ training, onPress, isLast = false }) 
     </TouchableOpacity>
   );
 }
+
+const localStyles = StyleSheet.create({
+  title: {
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  meta: {
+    fontSize: 13,
+    lineHeight: 18,
+  },
+});

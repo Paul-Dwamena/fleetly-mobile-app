@@ -26,28 +26,39 @@ export function getInspectionOutcomeBadge(inspection) {
   return getInspectionStatusBadge(inspection?.status);
 }
 
-export function getInspectionCounts(inspection) {
+// export function getInspectionCounts(inspection) {
+//   const items = inspection?.items ?? [];
+
+//   if (items.length > 0) {
+//     const passedCount = items.filter((item) => item.passed).length;
+//     const failedCount = items.filter((item) => !item.passed).length;
+
+//     return {
+//       passedCount,
+//       failedCount,
+//       totalCount: items.length,
+//     };
+//   }
+
+//   const failedCount = inspection?.issueCount ?? 0;
+
+//   return {
+//     passedCount: 0,
+//     failedCount,
+//     totalCount: failedCount,
+//   };
+// }
+
+
+export const getInspectionCounts = inspection => {
   const items = inspection?.items ?? [];
 
-  if (items.length > 0) {
-    const passedCount = items.filter((item) => item.passed).length;
-    const failedCount = items.filter((item) => !item.passed).length;
-
-    return {
-      passedCount,
-      failedCount,
-      totalCount: items.length,
-    };
-  }
-
-  const failedCount = inspection?.issueCount ?? 0;
-
   return {
-    passedCount: 0,
-    failedCount,
-    totalCount: failedCount,
+    passedCount: items.filter(item => item.result === 'PASS').length,
+    failedCount: items.filter(item => item.result === 'FAIL').length,
+    totalCount: items.length,
   };
-}
+};
 
 export function formatInspectionScore(score) {
   if (score == null || Number.isNaN(Number(score))) {

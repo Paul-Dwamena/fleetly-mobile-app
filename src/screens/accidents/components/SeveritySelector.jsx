@@ -6,7 +6,7 @@ const SEVERITIES = [
   { value: 'MINOR', label: 'Minor' },
   { value: 'MODERATE', label: 'Moderate' },
   { value: 'MAJOR', label: 'Major' },
-  { value: 'CRITICAL', label: 'Critical' },
+  { value: 'CRITICAL_TOTAL_LOSS', label: 'Critical total loss' },
 ];
 
 const SEVERITY_STYLES = {
@@ -25,7 +25,7 @@ const SEVERITY_STYLES = {
     textColor: colors.danger[700],
     borderColor: '#fecaca',
   },
-  CRITICAL: {
+  CRITICAL_TOTAL_LOSS: {
     backgroundColor: colors.danger[100],
     textColor: colors.danger[700],
     borderColor: '#fecaca',
@@ -80,8 +80,8 @@ const styles = StyleSheet.create({
     marginBottom: spacing.lg,
   },
   label: {
-    fontSize: 16,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     color: colors.slate[800],
     marginBottom: spacing.sm,
     fontWeight: '700',
@@ -104,8 +104,8 @@ const styles = StyleSheet.create({
     borderColor: colors.slate[300],
   },
   buttonText: {
-    fontSize: 16,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     fontWeight: '600',
   },
   buttonTextActive: {

@@ -2,14 +2,18 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { colors, spacing } from '../../theme';
 
-export default function ScreenHeader({ title, subtitle, style }) {
+export default function ScreenHeader({ title, subtitle, style, compact = false }) {
   return (
     <View style={[styles.header, style]}>
       <View style={styles.glowPrimary} />
       <View style={styles.glowSecondary} />
 
-      <Text style={styles.title}>{title}</Text>
-      {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+      <Text style={[styles.title, compact && styles.compactTitle]}>{title}</Text>
+      {subtitle ? (
+        <Text style={[styles.subtitle, compact && styles.compactSubtitle]}>
+          {subtitle}
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -51,11 +55,19 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: colors.white,
   },
+  compactTitle: {
+    fontSize: 22,
+    lineHeight: 28,
+  },
   subtitle: {
     fontSize: 16,
     lineHeight: 24,
     color: 'rgba(255,255,255,0.88)',
     marginTop: spacing.sm,
     fontWeight: '500',
+  },
+  compactSubtitle: {
+    fontSize: 14,
+    lineHeight: 20,
   },
 });
