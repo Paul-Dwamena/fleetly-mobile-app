@@ -88,14 +88,16 @@ export default function AppNavigator() {
 
   const handleUpdate = async () => {
     setOpeningUpdate(true);
+
     try {
-      const result = await downloadLatestApk();
-      if (!result?.download_link) {
+      if (!updateInfo?.download_link) {
         throw new Error('The APK download link is unavailable.');
       }
-      await Linking.openURL(result.download_link);
+
+      await Linking.openURL(updateInfo.download_link);
     } catch (err) {
       console.warn('APK download failed:', getApiError(err));
+
       Alert.alert(
         'Update unavailable',
         'The APK download could not be opened. Please try again later.',
