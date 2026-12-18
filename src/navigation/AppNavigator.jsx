@@ -90,17 +90,38 @@ export default function AppNavigator() {
     setOpeningUpdate(true);
 
     try {
-      if (!updateInfo?.download_link) {
-        throw new Error('The APK download link is unavailable.');
+      let downloadResponse;
+      try {
+        downloadResponse = await downloadLatestApk();
+      } catch (err) {
+        if (!updateInfo?.download_link) {
+          throw err;
+        }
+        console.warn(
+          'APK download service failed; using the version response link:',
+          getApiError(err),
+        );
       }
 
-      await Linking.openURL(updateInfo.download_link);
+      const downloadLink =
+        downloadResponse?.download_link ??
+        downloadResponse?.app_version?.[0]?.download_link ??
+        updateInfo?.download_link;
+
+      if (
+        typeof downloadLink !== 'string' ||
+        !/^https?:\/\/\S+$/i.test(downloadLink.trim())
+      ) {
+        throw new Error('The APK download link is missing or invalid.');
+      }
+
+      await Linking.openURL(downloadLink.trim());
     } catch (err) {
       console.warn('APK download failed:', getApiError(err));
 
       Alert.alert(
         'Update unavailable',
-        'The APK download could not be opened. Please try again later.',
+        getApiError(err),
       );
     } finally {
       setOpeningUpdate(false);
